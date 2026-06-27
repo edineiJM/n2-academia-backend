@@ -1,0 +1,38 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Categoria {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  aulas Aula[]
+}
+
+model Aula {
+  id          Int         @id @default(autoincrement())
+  nome        String
+  categoriaId Int
+  categoria   Categoria   @relation(fields: [categoriaId], references: [id])
+  inscricoes  Inscricao[]
+}
+
+model Membro {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  inscricoes Inscricao[]
+}
+
+model Inscricao {
+  id       Int    @id @default(autoincrement())
+  membroId Int
+  aulaId   Int
+  membro   Membro @relation(fields: [membroId], references: [id])
+  aula     Aula   @relation(fields: [aulaId], references: [id])
+}
